@@ -1,0 +1,17 @@
+# 비밀값과 개인 데이터는 올리지 않습니다
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# 유튜브 업로드 열쇠 (절대 공유 금지)
+client_secret*.json
+youtube_token.json
+
+# 파이썬 임시 파일
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store

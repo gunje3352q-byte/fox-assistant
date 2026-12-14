@@ -1,0 +1,32 @@
+# 나만의 텔레그램 AI 비서 - 필요한 패키지
+# 설치:  pip install -r requirements.txt
+#
+# ⚠️ 중요: 윈도우 파이썬에서 C++ 컴파일러 없이 설치되는 패키지만 넣었습니다.
+#    (lxml 처럼 직접 빌드해야 하는 패키지는 절대 추가하지 마세요)
+#
+# 🧹 기능 다이어트(2026-12-02): 쇼츠 제작·유튜브 업로드를 빼면서
+#    imageio-ffmpeg, google-api-python-client, google-auth-oauthlib,
+#    google-auth-httplib2 를 뺐습니다. 이미 설치돼 있어도 그대로 두면 됩니다.
+
+# 텔레그램 봇 (job-queue 포함: 알림 예약에 필요)
+python-telegram-bot[job-queue]==21.11.1
+
+# AI 호출 (OpenAI / Gemini 호환 모두 이 패키지로)
+openai>=1.40,<4
+
+# .env 파일 읽기
+python-dotenv>=1.0
+
+# 웹 검색 / 페이지 읽기 (HTML 경로에서 사용; ddgs는 start.bat에서 선택 설치)
+httpx>=0.27
+
+# 이미지 다듬기용 (윈도우용 wheel 제공, 빌드 불필요)
+Pillow>=10.0
+
+# ── 네이버 블로그 자동 발행 / 브라우저로 페이지 읽기 ─────────
+# playwright 는 파이썬 코드 + 내장 브라우저 드라이버(Node)라서 C++ 빌드 도구가 필요 없습니다.
+# 유일한 이진 의존성 greenlet 도 파이썬 3.15 윈도우용 미리 빌드된 휠(cp315-win_amd64)이
+# 3.5.1 부터 제공되어 pip install 만으로 끝납니다(직접 빌드하지 않습니다).
+# 브라우저는 PC에 있는 Edge 를 쓰고, 없으면 start.bat 이 크롬을 한 번 내려받습니다.
+playwright>=1.55
+greenlet>=3.5.1
